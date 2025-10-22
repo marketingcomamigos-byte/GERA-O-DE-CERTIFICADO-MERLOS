@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Declaração de Coleta e Transporte de Resíduos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            min-height: 100px;
+        }
+        
+        .logo-preview {
+            max-width: 200px;
+            max-height: 100px;
+            display: none;
+        }
+        
+        .logo-placeholder {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .upload-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .upload-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .remove-logo {
+            background-color: #e74c3c;
+            margin-left: 10px;
+        }
+        
+        .remove-logo:hover {
+            background-color: #c0392b;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .company-info {
+            margin-bottom: 20px;
+            font-size: 14px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .form-section h2 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-section h2::before {
+            content: "•";
+            margin-right: 10px;
+            color: #3498db;
+            font-size: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .declaration {
+            margin-top: 30px;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            line-height: 1.6;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .declaration h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 20px;
+        }
+        
+        .declaration-content {
+            margin-bottom: 20px;
+        }
+        
+        .declaration-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .signature-area {
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .signature-line {
+            width: 60%;
+            margin: 40px auto 10px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .print-btn {
+            background-color: #27ae60;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .print-btn:hover {
+            background-color: #219653;
+        }
+        
+        .data-info {
+            margin-top: 20px;
+            text-align: center;
+            font-style: italic;
+            color: #555;
+        }
+        
+        @media print {
+            .no-print {
+                display: none;
+            }
+            
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .declaration {
+                box-shadow: none;
+                border: 1px solid #000;
+            }
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .logo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img id="logo-preview" class="logo-preview" alt="Logo da Empresa">
+                <div id="logo-placeholder" class="logo-placeholder">Logomarca da empresa será exibida aqui</div>
+            </div>
+            <div class="logo-controls no-print">
+                <input type="file" id="logo-upload" accept="image/*" style="display: none;">
+                <button class="upload-btn" onclick="document.getElementById('logo-upload').click()">
+                    <i class="fas fa-upload"></i> Carregar Logo
+                </button>
+                <button class="upload-btn remove-logo" onclick="removerLogo()">
+                    <i class="fas fa-trash"></i> Remover Logo
+                </button>
+            </div>
+            <h1>DECLARAÇÃO DE COLETA E TRANSPORTE DE RESÍDUOS</h1>
+            <div class="company-info">
+                <p><strong>AUTO FOSSA PARANA</strong></p>
+                <p>CNPJ: 85.448.439/0001-34</p>
+                <p>AVENIDA DR ALEXANDRE RASGULAEFF, 6217 - JD REAL</p>
+            </div>
+        </div>
+        
+        <div class="form-section no-print">
+            <h2>DADOS DO GERADOR DE RESÍDUOS</h2>
+            <div class="form-group">
+                <label for="cnpj"><i class="fas fa-id-card"></i> CNPJ:</label>
+                <input type="text" id="cnpj" placeholder="Digite o CNPJ">
+            </div>
+            <div class="form-group">
+                <label for="empresa"><i class="fas fa-building"></i> Nome da Empresa:</label>
+                <input type="text" id="empresa" placeholder="Digite o nome da empresa">
+            </div>
+            <div class="form-group">
+                <label for="endereco"><i class="fas fa-map-marker-alt"></i> Endereço do Gerador:</label>
+                <input type="text" id="endereco" placeholder="Digite o endereço completo">
+            </div>
+            <div class="form-group">
+                <label for="quantidade"><i class="fas fa-weight-hanging"></i> Quantidade Destinada (m³):</label>
+                <input type="number" id="quantidade" placeholder="Digite a quantidade">
+            </div>
+            <button class="btn" onclick="gerarDeclaracao()">
+                <i class="fas fa-file-contract"></i> Gerar Declaração
+            </button>
+        </div>
+        
+        <div class="declaration" id="declaracao">
+            <h2>DECLARAÇÃO DE COLETA E TRANSPORTE DE RESÍDUOS DE ENTULHO DE CONSTRUÇÃO CIVIL</h2>
+            
+            <div class="declaration-content">
+                <p>Declaramos para os devidos fins que a empresa <strong>AUTO FOSSA PARANA</strong>, inscrita no CNPJ sob o nº <strong>85.448.439/0001-34</strong>, sediada na AVENIDA DR ALEXANDRE RASGULAEFF, 6217 - JD REAL, realizou a coleta e transporte dos resíduos de construção civil (entulho) conforme dados abaixo:</p>
+                
+                <p><strong>GERADOR DOS RESÍDUOS:</strong> <span id="decl-empresa" class="highlight">_________________________</span></p>
+                <p><strong>CNPJ DO GERADOR:</strong> <span id="decl-cnpj" class="highlight">_________________________</span></p>
+                <p><strong>ENDEREÇO DO GERADOR:</strong> <span id="decl-endereco" class="highlight">_________________________</span></p>
+                <p><strong>QUANTIDADE COLETADA E TRANSPORTADA:</strong> <span id="decl-quantidade" class="highlight">_______</span> m³</p>
+                
+                <p>Os resíduos foram coletados em endereços de obras do gerador e transportados para destinação adequada em aterro licenciado para recebimento deste tipo de resíduo, conforme determina a legislação ambiental vigente.</p>
+                
+                <p>Esta declaração é fornecida para comprovação da destinação ambientalmente adequada dos resíduos de construção civil.</p>
+                
+                <div class="data-info">
+                    <p>Maringá - PR, <span id="data-geracao"></span></p>
+                </div>
+            </div>
+            
+            <div class="signature-area">
+                <div class="signature-line"></div>
+                <p>Sócio Diretor</p>
+                <p>AUTO FOSSA PARANA</p>
+                <p>CNPJ: 85.448.439/0001-34</p>
+            </div>
+            
+            <button class="btn print-btn no-print" onclick="window.print()">
+                <i class="fas fa-print"></i> Imprimir Declaração
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Elementos da logo
+        const logoUpload = document.getElementById('logo-upload');
+        const logoPreview = document.getElementById('logo-preview');
+        const logoPlaceholder = document.getElementById('logo-placeholder');
+        
+        // Função para carregar a logo
+        logoUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    logoPreview.src = e.target.result;
+                    logoPreview.style.display = 'block';
+                    logoPlaceholder.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Função para remover a logo
+        function removerLogo() {
+            logoPreview.src = '';
+            logoPreview.style.display = 'none';
+            logoPlaceholder.style.display = 'block';
+            logoUpload.value = '';
+        }
+        
+        function gerarDeclaracao() {
+            const cnpj = document.getElementById('cnpj').value;
+            const empresa = document.getElementById('empresa').value;
+            const endereco = document.getElementById('endereco').value;
+            const quantidade = document.getElementById('quantidade').value;
+            
+            if(cnpj && empresa && endereco && quantidade) {
+                document.getElementById('decl-cnpj').textContent = cnpj;
+                document.getElementById('decl-empresa').textContent = empresa;
+                document.getElementById('decl-endereco').textContent = endereco;
+                document.getElementById('decl-quantidade').textContent = quantidade;
+                
+                // Rolar para a declaração
+                document.getElementById('declaracao').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Por favor, preencha todos os campos!');
+            }
+        }
+        
+        // Máscara para CNPJ
+        document.getElementById('cnpj').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if(value.length > 14) {
+                value = value.substring(0, 14);
+            }
+            
+            if(value.length > 12) {
+                value = value.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5');
+            } else if(value.length > 8) {
+                value = value.replace(/(\d{2})(\d{3})(\d{3})(\d{4})/, '$1.$2.$3/$4-');
+            } else if(value.length > 5) {
+                value = value.replace(/(\d{2})(\d{3})(\d{3})/, '$1.$2.$3/');
+            } else if(value.length > 2) {
+                value = value.replace(/(\d{2})(\d{3})/, '$1.$2.');
+            }
+            
+            e.target.value = value;
+        });
+        
+        // Data atual
+        function formatarData(data) {
+            const dia = String(data.getDate()).padStart(2, '0');
+            const mes = String(data.getMonth() + 1).padStart(2, '0');
+            const ano = data.getFullYear();
+            return `${dia}/${mes}/${ano}`;
+        }
+        
+        document.getElementById('data-geracao').textContent = formatarData(new Date());
+    </script>
+</body>
+</html>
